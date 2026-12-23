@@ -1,0 +1,4 @@
+* Timestamping documentation
+** xref:ROOT:ROOT:index.adoc[General information]
+** xref:ROOT:ROOT:technical.adoc[]
+** xref:ROOT:ROOT:changelog.adoc[]

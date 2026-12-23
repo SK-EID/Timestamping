@@ -1,0 +1,14 @@
+site:
+  title: Timestamping documentation
+  url: https://sk-eid.github.io/timestamping/
+  start_page: ROOT::index.adoc
+content:
+  sources:
+  - url: ./../
+    branches: HEAD
+    start_path: docs
+ui:
+  bundle:
+    url: https://github.com/SK-EID/documentation-template/releases/download/v1.1.0/ui-bundle.zip
+    snapshot: false
+  supplemental_files: ./ui/supplemental-ui

@@ -1,0 +1,106 @@
+# Technical Information
+
+## Technical Data
+
+[cols="35%,35%,30%", options=header, stripes=odd, grid=all]
+|===
+| Parameter | SK Qualified Electronic Time Stamp | SK Electronic Time Stamp (RFC 3161)
+| Timestamping policy OID 
+2+|0.4.0.2023.1.1
+| TSU signing key algorithm | elliptic curve P-256 +
+RSA 4096 | ML-DSA-65
+| TSU signature algorithm | SHA256withECDSA +
+SHA512withRSA | id-ml-dsa-65
+| Supported hash algorithms | SHA256, SHA384, SHA512 | SHA256, SHA384, SHA512
+| Supported extensions in requests | Not specified | Not specified
+| Responses to the correct requests include the following 
+2+| - Status information - Operation Okay +
+- Signing hash algorithm +
+- Timestamping policy OID +
+- Timestamp time +
+- Timestamping Service Certificate (not incl. certificate chain) +
+- Extensions in use +
+- nonce value +
+- Precision (0x01 seconds) +
+- tsa (timestamping service certificate DN)
+| `qcStatements` in response | ✅ esi4-qtstStatement-1 +
+(0.4.0.19422.1.1) | ❌ No
+| Responses to the incorrect requests include the following 
+2+| - Status information Rejected +
+- Error description
+| Response to the request from a client that has no access to the timestamping service 
+2+| HTTP status code 403 - Forbidden
+|Response to the non-timestamping query 
+2+|HTTP status code 400 - Bad request 
+|===
+
+== Production Service
+
+image::sk_tsa_production.png[Static,role=fit-viewport,title="_Figure: Production environment setup_",caption=""]
+
+=== SK Qualified Electronic Time Stamp
+
+[cols="25%,15%,60%", options=header, stripes=odd, grid=none]
+|===
+| Service URL | Signing key algorithm | TSU certificate
+| \http://tsa.sk.ee | ECC 256 | https://www.skidsolutions.eu/resources/certificates/#TSA-certificates[SK TIMESTAMPING UNIT 2026E]
+| \http://tsa.sk.ee/ecc | ECC 256 | https://www.skidsolutions.eu/resources/certificates/#TSA-certificates[SK TIMESTAMPING UNIT 2026E]
+| \http://tsa.sk.ee/rsa | RSA 4096 | https://www.skidsolutions.eu/resources/certificates/#TSA-certificates[SK TIMESTAMPING UNIT 2026R]
+3+| [.small]#_All endpoints are also available via HTTPS._#
+|===
+
+CA chain certificates can be found in https://www.skidsolutions.eu/resources/certificates/[SK repository].
+
+.NOTE
+[NOTE]
+====
+SK Qualified Electronic Time Stamp service certificates are included in the https://sr.riik.ee/en/trusted-list/[eIDAS Trusted Services List].
+====
+
+=== SK Electronic Time Stamp (RFC 3161)
+
+.NB!
+[IMPORTANT]
+====
+Electronic Time Stamp is based on https://www.skidsolutions.eu/wp-content/uploads/2026/12/Annex_2_General_Terms_of_Subscriber_Agreement.pdf[General Terms of Subscriber
+Agreement, Annex 2].
+====
+
+[cols="25%,15%,60%", options=header, stripes=odd, grid=rows]
+|===
+| Service URL | Signing key algorithm | TSU certificate
+| \http://tsa.sk.ee/pqc | ML-DSA-65 | http://c.sk.ee/SK_TIMESTAMPING_UNIT_PQC_2027.pem.crt[SK TIMESTAMPING UNIT PQC 2027]
+3+| [.small]#_Available also via HTTPS._#
+|===
+
+PQC CA (intermediate and root) certificates::
+http://c.sk.ee/SK_TSA_CA_PQC_2026.pem.crt[SK TSA CA PQC 2026] +
+http://c.sk.ee/SK_ROOT_PQC_G0.pem.crt[SK ROOT PQC G0]
+
+
+***
+== Demo Service
+
+image::sk_tsa_demo.png[Static,role=fit-viewport,title="_Figure: Demo environment setup_",caption=""]
+
+You can visually test how the service works at https://timestamping.demo.sk.ee/
+
+[cols="25%,15%,60%", options=header, stripes=odd, grid=rows]
+|===
+| Service URL | Signing key algorithm | TSU certificate
+| \http://tsa.demo.sk.ee/tsa | ECC 256 | https://c.sk.ee/DEMO_SK_TIMESTAMPING_UNIT_2025E.der.crt[DEMO SK TIMESTAMPING UNIT 2025E]
+| \http://tsa.demo.sk.ee/tsaecc | ECC 256 | https://c.sk.ee/DEMO_SK_TIMESTAMPING_UNIT_2025E.der.crt[DEMO SK TIMESTAMPING UNIT 2025E]
+| \http://tsa.demo.sk.ee/tsarsa | RSA 4096 | https://c.sk.ee/DEMO_SK_TIMESTAMPING_UNIT_2025R.der.crt[DEMO SK TIMESTAMPING UNIT 2025R]
+| \http://tsa.demo.sk.ee/tsapqc | ML-DSA-65 | http://c.sk.ee/TEST_of_SK_TIMESTAMPING_UNIT_PQC_2026.der.crt[TEST of SK TIMESTAMPING UNIT PQC 2026]
+3+| [.small]#_All endpoints are also available via HTTPS._#
+|===
+
+.NOTE
+[NOTE]
+====
+Demo service certificates are included in the https://open-eid.github.io/test-TL/EE_T.xml[eIDAS TEST Trusted Services List].
+====
+
+Test PQC CA (intermediate and root) certificates::
+http://c.sk.ee/TEST_of_SK_TSA_CA_PQC_2026.der.crt[TEST of SK TSA CA PQC 2026] +
+http://c.sk.ee/TEST_SK_ROOT_PQC_G1.der.crt[TEST of SK ROOT PQC G1]

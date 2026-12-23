@@ -1,1 +1,4 @@
 .DS_Store
+### antora ###
+/docs/build
+/docs/node_modules

@@ -1,0 +1,36 @@
+# Timestamping Service
+:page-role: -toc
+
+SK's Timestamping Service certifies that specific data existed at a certain point in time. It is widely used for digital signing and long-term document archiving.
+
+SK offers two timestamping services:
+
+- **SK Qualified Electronic Timestamp** is an eIDAS qualified trust service. It gives a legal presumption of the accuracy of the date and time and of data integrity, and it is recognised across all EU Member States.
+- **SK Electronic Timestamp (RFC 3161)** is a service for integrity, audit trail and logging needs. It is also available with quantum-resistant (PQC) cryptography.
+
+Both services follow the international standard https://www.rfc-editor.org/rfc/rfc3161[RFC 3161] and are built on PKI and accurate GPS time sources. Each time stamp is digitally signed with a key protected in an HSM, so any change to the data after it has been time-stamped can be detected.
+
+For overall service information, please refer to the https://www.skidsolutions.eu/en/services/time-stamping-service/[SK website] and 
+https://timestamping.skidsolutions.eu/[Timestamping service page]
+
+For visual overview and demo purposes, refer to: https://timestamping.demo.sk.ee/[Timestamping Demoland]
+
+
+## Timestamping Services Comparison
+
+[cols="20%,40%,40%", options=header, stripes=odd, grid=none]
+|===
+| Feature | SK Qualified Electronic Timestamp | SK Electronic Timestamp (RFC 3161)
+| **Service level** | eIDAS Qualified | RFC 3161
+| **Service Terms** | https://www.skidsolutions.eu/upload/files/General_Terms_of_Subscriber_Agreement_4_1.pdf)[General Service Terms]| https://www.skidsolutions.eu/wp-content/uploads/2026/12/Annex_2_General_Terms_of_Subscriber_Agreement.pdf[Service Terms, Annex 2]
+| **Legal effect** | Legal presumption of accuracy of date/time and data integrity (eIDAS Art. 41(2)) | Admissibility as evidence and legal effect not denied solely on grounds of electronic form or non-qualified status (eIDAS Art. 41(1))
+| **Cross-border recognition** | ✅ Recognised as qualified in all EU Member States | ❌ No automatic recognition
+| **Listed in EU Trusted List** | ✅ Yes | ❌ No
+| **`qcStatements` in response** | ✅ Yes | ❌ No
+| **Protocol** | RFC 3161 | RFC 3161
+| **Time source** | ✅ Accurate GPS time source | ✅ Accurate GPS time source
+| **Signing key protection** | ✅ HSM, FIPS 140-3 | ✅ HSM, _FIPS 140-3 (pending)_
+| **Cryptography** | Classical (RSA, ECC) | Quantum-resistant (PQC)
+| **Typical use** | Qualified signatures and seals, long-term validation, legally binding documents | Audit trails, data integrity, logging, quantum-resistant use cases
+|===
+

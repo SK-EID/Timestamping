@@ -1,0 +1,27 @@
+= Changelog
+
+== LIVE environment
+
+[cols="15%,85%", options=header, stripes=odd, grid=rows]
+|===
+| Date | Description
+|18.03.2026 | Change of the Timestamping service Unit certificate(s). SK TIMESTAMPING UNIT 2026E and SK TIMESTAMPING UNIT 2026R are used to sign timestamping responses 
+|01.12.2026 | Added SK Electronic Time Stamp (RFC 3161) using PQC (Post Quantum Cryptography). Uses ML-DSA-65 to sign timestamps 
+|===
+
+== DEMO environment
+
+[cols="15%,85%", options=header, stripes=odd, grid=rows]
+|===
+| Date | Description
+|11.05.2026 | Added 'qcStatements' extension to time-stamping token (response). As described by ETSI EN 319 422 and defined in IETF RFC 3739 clause 3.2.6
+|18.06.2026 | PQC (Post Quantum Cryptography) based DEMO service URL http://tsa.demo.sk.ee/tsapqc is available, using ML-DSA-65 to sign timestamps
+|===
+
+== General
+
+[cols="15%,85%", options=header, stripes=odd, grid=rows]
+|===
+| Date | Description
+|01.12.2026 |    Restructured Timestamping Wiki page. Updated service descriptions, images
+|===
