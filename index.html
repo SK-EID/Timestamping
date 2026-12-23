@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Timestamping Service :: Timestamping documentation</title>
+    <link rel="canonical" href="https://sk-eid.github.io/timestamping/index.html">
+    <meta name="generator" content="Antora 3.2.3">
+    <link rel="stylesheet" href="./_/css/site.css">
+
+<link rel="icon" href="./_/img/favicon.svg" type="image/x-icon">
+  </head>
+  <body class="article -toc">
+<header class="header">
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <a class="navbar-item" href="https://sk-eid.github.io/timestamping">
+        <img src="./_/img/sk-id-solutions-25.svg" class="logo" />
+      </a>
+      <span class="separator"></span>
+      <span class="title">Timestamping documentation</span>
+    </div>
+
+    <div class="navbar-right">
+      <button class="nav-toggle"></button>    </div>
+
+  </nav>
+</header>
+<div class="body">
+<div class="nav-container" data-component="ROOT" data-version="">
+  <aside class="nav">
+    <div class="panels">
+<div class="nav-panel-menu is-active" data-panel="menu">
+  <nav class="nav-menu">
+    <h3 class="title"><a href="index.html">Documentation</a></h3>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <span class="nav-text">Timestamping documentation</span>
+<ul class="nav-list">
+  <li class="nav-item is-current-page" data-depth="2">
+    <a class="nav-link" href="index.html">General information</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="technical.html">Technical Information</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="changelog.html">Changelog</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+</ul>
+  </nav>
+</div>
+<div class="nav-panel-explore" data-panel="explore">
+  <div class="context">
+    <span class="title">Documentation</span>
+    <span class="version"></span>
+  </div>
+  <ul class="components">
+    <li class="component is-current">
+      <div class="title"><a href="index.html">Documentation</a></div>
+    </li>
+  </ul>
+</div>
+    </div>
+  </aside>
+</div>
+<main class="article">
+  <div class="content">
+<aside class="toc sidebar" data-title="On this page" data-levels="2">
+  <div class="toc-menu"></div>
+</aside>
+<article class="doc">
+<h1 class="page">Timestamping Service</h1>
+<div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p>SK&#8217;s Timestamping Service certifies that specific data existed at a certain point in time. It is widely used for digital signing and long-term document archiving.</p>
+</div>
+<div class="paragraph">
+<p>SK offers two timestamping services:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>SK Qualified Electronic Timestamp</strong> is an eIDAS qualified trust service. It gives a legal presumption of the accuracy of the date and time and of data integrity, and it is recognised across all EU Member States.</p>
+</li>
+<li>
+<p><strong>SK Electronic Timestamp (RFC 3161)</strong> is a service for integrity, audit trail and logging needs. It is also available with quantum-resistant (PQC) cryptography.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Both services follow the international standard <a href="https://www.rfc-editor.org/rfc/rfc3161">RFC 3161</a> and are built on PKI and accurate GPS time sources. Each time stamp is digitally signed with a key protected in an HSM, so any change to the data after it has been time-stamped can be detected.</p>
+</div>
+<div class="paragraph">
+<p>For overall service information, please refer to the <a href="https://www.skidsolutions.eu/en/services/time-stamping-service/">SK website</a> and
+<a href="https://timestamping.skidsolutions.eu/">Timestamping service page</a></p>
+</div>
+<div class="paragraph">
+<p>For visual overview and demo purposes, refer to: <a href="https://timestamping.demo.sk.ee/">Timestamping Demoland</a></p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_timestamping_services_comparison"><a class="anchor" href="#_timestamping_services_comparison"></a>Timestamping Services Comparison</h2>
+<div class="sectionbody">
+<table class="tableblock frame-all grid-none stripes-odd stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 40%;">
+<col style="width: 40%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Feature</th>
+<th class="tableblock halign-left valign-top">SK Qualified Electronic Timestamp</th>
+<th class="tableblock halign-left valign-top">SK Electronic Timestamp (RFC 3161)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Service level</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">eIDAS Qualified</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">RFC 3161</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Service Terms</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://www.skidsolutions.eu/upload/files/General_Terms_of_Subscriber_Agreement_4_1.pdf)">General Service Terms</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://www.skidsolutions.eu/wp-content/uploads/2026/12/Annex_2_General_Terms_of_Subscriber_Agreement.pdf">Service Terms, Annex 2</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Legal effect</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Legal presumption of accuracy of date/time and data integrity (eIDAS Art. 41(2))</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Admissibility as evidence and legal effect not denied solely on grounds of electronic form or non-qualified status (eIDAS Art. 41(1))</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Cross-border recognition</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">✅ Recognised as qualified in all EU Member States</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">❌ No automatic recognition</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Listed in EU Trusted List</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">✅ Yes</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">❌ No</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>qcStatements</code> in response</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">✅ Yes</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">❌ No</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Protocol</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">RFC 3161</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">RFC 3161</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Time source</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">✅ Accurate GPS time source</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">✅ Accurate GPS time source</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Signing key protection</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">✅ HSM, FIPS 140-3</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">✅ HSM, <em>FIPS 140-3 (pending)</em></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Cryptography</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Classical (RSA, ECC)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Quantum-resistant (PQC)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Typical use</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Qualified signatures and seals, long-term validation, legally binding documents</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Audit trails, data integrity, logging, quantum-resistant use cases</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</article>
+  </div>
+</main>
+</div>
+<footer class="footer">
+  <p>© 2026 SK ID Solutions AS</p>
+</footer>
+<script id="site-script" src="./_/js/site.js" data-ui-root-path="./_"></script>
+<script async src="./_/js/vendor/highlight.js"></script>
+<script async src="./_/js/vendor/tabs.js" data-sync-storage-key="language"></script>
+  </body>
+</html>

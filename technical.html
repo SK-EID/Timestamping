@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Technical Information :: Timestamping documentation</title>
+    <link rel="canonical" href="https://sk-eid.github.io/timestamping/technical.html">
+    <meta name="generator" content="Antora 3.2.3">
+    <link rel="stylesheet" href="./_/css/site.css">
+
+<link rel="icon" href="./_/img/favicon.svg" type="image/x-icon">
+  </head>
+  <body class="article">
+<header class="header">
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <a class="navbar-item" href="https://sk-eid.github.io/timestamping">
+        <img src="./_/img/sk-id-solutions-25.svg" class="logo" />
+      </a>
+      <span class="separator"></span>
+      <span class="title">Timestamping documentation</span>
+    </div>
+
+    <div class="navbar-right">
+      <button class="nav-toggle"></button>    </div>
+
+  </nav>
+</header>
+<div class="body">
+<div class="nav-container" data-component="ROOT" data-version="">
+  <aside class="nav">
+    <div class="panels">
+<div class="nav-panel-menu is-active" data-panel="menu">
+  <nav class="nav-menu">
+    <h3 class="title"><a href="index.html">Documentation</a></h3>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <span class="nav-text">Timestamping documentation</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="index.html">General information</a>
+  </li>
+  <li class="nav-item is-current-page" data-depth="2">
+    <a class="nav-link" href="technical.html">Technical Information</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="changelog.html">Changelog</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+</ul>
+  </nav>
+</div>
+<div class="nav-panel-explore" data-panel="explore">
+  <div class="context">
+    <span class="title">Documentation</span>
+    <span class="version"></span>
+  </div>
+  <ul class="components">
+    <li class="component is-current">
+      <div class="title"><a href="index.html">Documentation</a></div>
+    </li>
+  </ul>
+</div>
+    </div>
+  </aside>
+</div>
+<main class="article">
+  <div class="content">
+<aside class="toc sidebar" data-title="On this page" data-levels="2">
+  <div class="toc-menu"></div>
+</aside>
+<article class="doc">
+<h1 class="page">Technical Information</h1>
+<div class="sect1">
+<h2 id="_technical_data"><a class="anchor" href="#_technical_data"></a>Technical Data</h2>
+<div class="sectionbody">
+<table class="tableblock frame-all grid-all stripes-odd stretch">
+<colgroup>
+<col style="width: 35%;">
+<col style="width: 35%;">
+<col style="width: 30%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Parameter</th>
+<th class="tableblock halign-left valign-top">SK Qualified Electronic Time Stamp</th>
+<th class="tableblock halign-left valign-top">SK Electronic Time Stamp (RFC 3161)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Timestamping policy OID</p></td>
+<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock">0.4.0.2023.1.1</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">TSU signing key algorithm</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">elliptic curve P-256<br>
+RSA 4096</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ML-DSA-65</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">TSU signature algorithm</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">SHA256withECDSA<br>
+SHA512withRSA</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">id-ml-dsa-65</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Supported hash algorithms</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">SHA256, SHA384, SHA512</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">SHA256, SHA384, SHA512</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Supported extensions in requests</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Not specified</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Not specified</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Responses to the correct requests include the following</p></td>
+<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock">- Status information - Operation Okay<br>
+- Signing hash algorithm<br>
+- Timestamping policy OID<br>
+- Timestamp time<br>
+- Timestamping Service Certificate (not incl. certificate chain)<br>
+- Extensions in use<br>
+- nonce value<br>
+- Precision (0x01 seconds)<br>
+- tsa (timestamping service certificate DN)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>qcStatements</code> in response</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">✅ esi4-qtstStatement-1<br>
+(0.4.0.19422.1.1)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">❌ No</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Responses to the incorrect requests include the following</p></td>
+<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock">- Status information Rejected<br>
+- Error description</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Response to the request from a client that has no access to the timestamping service</p></td>
+<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock">HTTP status code 403 - Forbidden</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Response to the non-timestamping query</p></td>
+<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock">HTTP status code 400 - Bad request</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_production_service"><a class="anchor" href="#_production_service"></a>Production Service</h2>
+<div class="sectionbody">
+<div class="imageblock fit-viewport">
+<div class="content">
+<img src="_images/sk_tsa_production.png" alt="Static">
+</div>
+<div class="title"><em>Figure: Production environment setup</em></div>
+</div>
+<div class="sect2">
+<h3 id="_sk_qualified_electronic_time_stamp"><a class="anchor" href="#_sk_qualified_electronic_time_stamp"></a>SK Qualified Electronic Time Stamp</h3>
+<table class="tableblock frame-all grid-none stripes-odd stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 15%;">
+<col style="width: 60%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Service URL</th>
+<th class="tableblock halign-left valign-top">Signing key algorithm</th>
+<th class="tableblock halign-left valign-top">TSU certificate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">http://tsa.sk.ee</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ECC 256</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://www.skidsolutions.eu/resources/certificates/#TSA-certificates">SK TIMESTAMPING UNIT 2026E</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">http://tsa.sk.ee/ecc</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ECC 256</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://www.skidsolutions.eu/resources/certificates/#TSA-certificates">SK TIMESTAMPING UNIT 2026E</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">http://tsa.sk.ee/rsa</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">RSA 4096</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://www.skidsolutions.eu/resources/certificates/#TSA-certificates">SK TIMESTAMPING UNIT 2026R</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="3"><p class="tableblock"><span class="small"><em>All endpoints are also available via HTTPS.</em></span></p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>CA chain certificates can be found in <a href="https://www.skidsolutions.eu/resources/certificates/">SK repository</a>.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+<div class="title">NOTE</div>
+<div class="paragraph">
+<p>SK Qualified Electronic Time Stamp service certificates are included in the <a href="https://sr.riik.ee/en/trusted-list/">eIDAS Trusted Services List</a>.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_sk_electronic_time_stamp_rfc_3161"><a class="anchor" href="#_sk_electronic_time_stamp_rfc_3161"></a>SK Electronic Time Stamp (RFC 3161)</h3>
+<div class="admonitionblock important">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-important" title="Important"></i>
+</td>
+<td class="content">
+<div class="title">NB!</div>
+<div class="paragraph">
+<p>Electronic Time Stamp is based on <a href="https://www.skidsolutions.eu/wp-content/uploads/2026/12/Annex_2_General_Terms_of_Subscriber_Agreement.pdf">General Terms of Subscriber
+Agreement, Annex 2</a>.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<table class="tableblock frame-all grid-rows stripes-odd stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 15%;">
+<col style="width: 60%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Service URL</th>
+<th class="tableblock halign-left valign-top">Signing key algorithm</th>
+<th class="tableblock halign-left valign-top">TSU certificate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">http://tsa.sk.ee/pqc</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ML-DSA-65</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="http://c.sk.ee/SK_TIMESTAMPING_UNIT_PQC_2027.pem.crt">SK TIMESTAMPING UNIT PQC 2027</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="3"><p class="tableblock"><span class="small"><em>Available also via HTTPS.</em></span></p></td>
+</tr>
+</tbody>
+</table>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">PQC CA (intermediate and root) certificates</dt>
+<dd>
+<p><a href="http://c.sk.ee/SK_TSA_CA_PQC_2026.pem.crt">SK TSA CA PQC 2026</a><br>
+<a href="http://c.sk.ee/SK_ROOT_PQC_G0.pem.crt">SK ROOT PQC G0</a></p>
+</dd>
+</dl>
+</div>
+<hr>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_demo_service"><a class="anchor" href="#_demo_service"></a>Demo Service</h2>
+<div class="sectionbody">
+<div class="imageblock fit-viewport">
+<div class="content">
+<img src="_images/sk_tsa_demo.png" alt="Static">
+</div>
+<div class="title"><em>Figure: Demo environment setup</em></div>
+</div>
+<div class="paragraph">
+<p>You can visually test how the service works at <a href="https://timestamping.demo.sk.ee/" class="bare">https://timestamping.demo.sk.ee/</a></p>
+</div>
+<table class="tableblock frame-all grid-rows stripes-odd stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 15%;">
+<col style="width: 60%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Service URL</th>
+<th class="tableblock halign-left valign-top">Signing key algorithm</th>
+<th class="tableblock halign-left valign-top">TSU certificate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">http://tsa.demo.sk.ee/tsa</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ECC 256</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://c.sk.ee/DEMO_SK_TIMESTAMPING_UNIT_2025E.der.crt">DEMO SK TIMESTAMPING UNIT 2025E</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">http://tsa.demo.sk.ee/tsaecc</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ECC 256</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://c.sk.ee/DEMO_SK_TIMESTAMPING_UNIT_2025E.der.crt">DEMO SK TIMESTAMPING UNIT 2025E</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">http://tsa.demo.sk.ee/tsarsa</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">RSA 4096</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://c.sk.ee/DEMO_SK_TIMESTAMPING_UNIT_2025R.der.crt">DEMO SK TIMESTAMPING UNIT 2025R</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">http://tsa.demo.sk.ee/tsapqc</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ML-DSA-65</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="http://c.sk.ee/TEST_of_SK_TIMESTAMPING_UNIT_PQC_2026.der.crt">TEST of SK TIMESTAMPING UNIT PQC 2026</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="3"><p class="tableblock"><span class="small"><em>All endpoints are also available via HTTPS.</em></span></p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+<div class="title">NOTE</div>
+<div class="paragraph">
+<p>Demo service certificates are included in the <a href="https://open-eid.github.io/test-TL/EE_T.xml">eIDAS TEST Trusted Services List</a>.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">Test PQC CA (intermediate and root) certificates</dt>
+<dd>
+<p><a href="http://c.sk.ee/TEST_of_SK_TSA_CA_PQC_2026.der.crt">TEST of SK TSA CA PQC 2026</a><br>
+<a href="http://c.sk.ee/TEST_SK_ROOT_PQC_G1.der.crt">TEST of SK ROOT PQC G1</a></p>
+</dd>
+</dl>
+</div>
+</div>
+</div>
+</article>
+  </div>
+</main>
+</div>
+<footer class="footer">
+  <p>© 2026 SK ID Solutions AS</p>
+</footer>
+<script id="site-script" src="./_/js/site.js" data-ui-root-path="./_"></script>
+<script async src="./_/js/vendor/highlight.js"></script>
+<script async src="./_/js/vendor/tabs.js" data-sync-storage-key="language"></script>
+  </body>
+</html>
